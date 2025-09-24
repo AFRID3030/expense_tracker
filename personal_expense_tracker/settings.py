@@ -14,11 +14,11 @@ from pathlib import Path
 import dj_database_url
 import os
 from dotenv import load_dotenv
-load_dotenv()
+"""load_dotenv()
 
 DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
-}
+}"""
 
 #from personal_expense_tracker.personal_expense_tracker.settings import REST_FRAMEWORK
 
@@ -35,7 +35,7 @@ SECRET_KEY = 'django-insecure-3=byhwtvc43zy401ek=jsv0u%#7-j3soz97ir_t!)m$dr*q4(a
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = []
 
 
 # Application definition
@@ -49,7 +49,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'tracker',
-    'corsheaders'
+    'corsheaders',
+    
 ]
 
 MIDDLEWARE = [
@@ -104,26 +105,26 @@ WSGI_APPLICATION = 'personal_expense_tracker.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
+"""DATABASES = {
     'default': dj_database_url.config(
         default=os.getenv("DATABASE_URL"),
         conn_max_age=600,
         ssl_require=True
     )
-}
+}"""
 
 
 
-"""DATABASES = {
+DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'expenses_db',
+        'NAME': 'expense_db',
         'USER':'postgres',
-        'PASSWORD':'afrid30',
+        'PASSWORD':'afrid',
         'HOST':'localhost',
         'PORT':'5432',
     }
-}"""
+}
 
 
 # Password validation
@@ -165,15 +166,25 @@ STATICFILES_DIRS = [os.path.join(BASE_DIR, 'tracker/static')]"""
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 
-import django_heroku
+"""import django_heroku
 
-django_heroku.settings(locals())
+django_heroku.settings(locals())"""
 
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'your_gmail@example.com'
+EMAIL_HOST_PASSWORD = 'your_app_password'  # Use an App Password, not your real password
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
 
 
 
