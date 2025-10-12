@@ -5,22 +5,168 @@
     <title>Download Reports</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
+        /* Global Styles & Body - Premium Gradient Background (Matching Income/Expense Pages) */
         body {
-            background-color: #f8f9fa;
-            padding: 30px;
+            /* A clean, modern blue-to-white gradient for depth */
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #344759;
+            padding-top: 70px; /* Space for the fixed header */
+            padding-bottom: 70px; /* Increased padding to clear the fixed footer */
+            min-height: 100vh;
         }
+
+        /* --- Header Design (Fixed Top Bar) --- */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #004d40; /* Dark Teal */
+            color: #ffffff;
+            line-height: 60px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            padding-left: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* --- Container and Card Styling --- */
         .container {
             max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(46, 61, 73, 0.15); /* Soft, professional shadow */
+            transition: box-shadow 0.3s ease;
         }
+        .container:hover {
+            box-shadow: 0 8px 30px rgba(46, 61, 73, 0.2);
+        }
+
+        /* --- Title Styling --- */
+        .mb-4.text-center {
+            color: #004d40;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* --- Input & Select Field Styling --- */
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: #009688; /* Teal focus glow */
+            box-shadow: 0 0 0 0.25rem rgba(0, 150, 136, 0.25);
+        }
+        .form-label {
+            font-weight: 600;
+            color: #004d40;
+        }
+
+
+        /* --- Download Buttons (Primary: Expenses) --- */
+        .btn-primary {
+            background-color: #00796b; /* Darker Teal for Primary Action */
+            border-color: #00796b;
+            font-weight: 600;
+            padding: 12px 0;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0, 121, 107, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #006056; /* Even Darker teal on hover */
+            border-color: #006056;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 121, 107, 0.5);
+        }
+
+        /* --- Download Buttons (Success: Income) --- */
+        .btn-success {
+            background-color: #4CAF50; /* Green for Income */
+            border-color: #4CAF50;
+            font-weight: 600;
+            padding: 12px 0;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            background-color: #388E3C; 
+            border-color: #388E3C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.5);
+        }
+        
+        /* --- Back Button --- */
+        .btn-secondary {
+            background-color: #607d8b; /* Blue-Grey for secondary action */
+            border-color: #607d8b;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s;
+            padding: 10px 0;
+        }
+        .btn-secondary:hover {
+            background-color: #455a64;
+            border-color: #455a64;
+            transform: translateY(-1px);
+        }
+
+        /* --- Footer Design (Fixed Bottom Bar) --- */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #004d40; 
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            /* Use flexbox to center content vertically and horizontally */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0; /* Ensure no padding is restricting the container */
+        }
+        
+        .footer .container {
+            /* Reset container max-width inside the footer for full width */
+            max-width: 100%;
+            width: 100%;
+            padding: 0; /* Remove padding from inner container */
+            margin: 0; /* Remove margin from inner container */
+            background: transparent; /* Ensure background doesn't interfere */
+            box-shadow: none; /* Remove shadow */
+            text-align: center;
+        }
+
+        .footer .text-muted {
+            color: #b2dfdb !important;
+            font-size: 0.9rem;
+            /* line-height is no longer needed because of flex centering */
+        }
+
     </style>
 </head>
 <body>
 
+<header class="header">
+    Reports - Download Center
+</header>
+
 <div class="container">
     <h2 class="mb-4 text-center">📥 Download Reports</h2>
 
-    <!-- Month/Year Selection -->
-    <div class="row mb-3">
+    <div class="row mb-4">
         <div class="col-md-6">
             <label for="month" class="form-label">Select Month</label>
             <select id="month" class="form-select">
@@ -45,15 +191,21 @@
         </div>
     </div>
 
-    <!-- Download Buttons-->
-    <div class="d-grid gap-2">
-        <button onclick="downloadExpense()" class="btn btn-primary">💰 Download Expenses</button>
-        <button onclick="downloadIncome()" class="btn btn-success">💵 Download Income</button>
+    <div class="d-grid gap-3">
+        <button onclick="downloadExpense()" class="btn btn-primary">💰 Download Expenses (XLSX)</button>
+        <button onclick="downloadIncome()" class="btn btn-success">💵 Download Income (XLSX)</button>
         <button onclick="goBack()" class="btn btn-secondary mt-3">⬅️ Back to Dashboard</button>
     </div>
 </div>
 
+<footer class="footer">
+    <div class="container">
+        <span class="text-muted">© 2025 Personal Finance Tracker. Report Generation.</span>
+    </div>
+</footer>
+
 <script>
+    // --- JAVASCRIPT LOGIC (UNCHANGED) ---
     function getMonthYearQuery() {
         const month = document.getElementById('month').value;
         const year = document.getElementById('year').value;

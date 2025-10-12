@@ -113,7 +113,16 @@ WSGI_APPLICATION = 'personal_expense_tracker.wsgi.application'
 # }
 
 DATABASES = {
-    'default': dj_database_url.config(default='sqlite:///db.sqlite3')
+    #'default': dj_database_url.config(default='sqlite:///db.sqlite3')
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'expenses',
+        'USER':'postgres',
+        'PASSWORD':'PenPocket',
+        'HOST':'platform-db.c3gkokgmwyse.eu-north-1.rds.amazonaws.com',
+        'PORT':'5432',
+    }    
+    
 }
 
 

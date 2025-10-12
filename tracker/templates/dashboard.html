@@ -1,51 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Dashboard - Expense Tracker</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: #f0f2f5;
-    }
-    .dashboard-container {
-      max-width: 600px;
-      margin: 100px auto;
-      text-align: center;
-    }
-    .dashboard-container h2 {
-      margin-bottom: 30px;
-    }
-    .btn-lg {
-      width: 100%;
-      margin: 10px 0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>Dashboard - Expense Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Global Styles & Body - Premium Gradient Background */
+        body {
+            /* Consistent professional gradient */
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #344759;
+            /* Padding for fixed header and footer */
+            padding-top: 70px;
+            padding-bottom: 70px;
+            transition: background 0.6s ease-in-out;
+            min-height: 100vh; /* Ensure full viewport height */
+        }
+
+        /* --- Header Design (Fixed Top Bar) --- */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #004d40; /* Dark Teal */
+            color: #ffffff;
+            line-height: 60px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            padding-left: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* --- Dashboard Card Container --- */
+        .dashboard-container {
+            /* Vertical centering for card */
+            min-height: calc(100vh - 140px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            margin: 0 auto; /* Reset margin */
+            max-width: 550px; /* Slightly wider than login/register for buttons */
+        }
+        
+        .dashboard-card {
+            background: #ffffff;
+            padding: 40px; /* Increased padding */
+            border-radius: 15px;
+            text-align: center;
+            /* Elevated shadow effect */
+            box-shadow: 
+                0 10px 30px rgba(46, 61, 73, 0.15),
+                0 0 0 5px rgba(255, 255, 255, 0.5);
+            transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            width: 100%;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px); /* Noticeable lift on hover */
+            box-shadow: 
+                0 20px 45px rgba(46, 61, 73, 0.25),
+                0 0 0 5px rgba(255, 255, 255, 0.8);
+        }
+
+        .dashboard-card h2 {
+            color: #00796b; /* Rich Teal Accent */
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        /* --- Button Styling and Animation --- */
+        .btn-lg {
+            width: 100%;
+            margin: 15px 0; /* Increased margin between buttons */
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 15px 0; /* Taller buttons */
+            border-radius: 30px; /* Pill-shaped buttons */
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom Colors and Shadows */
+        .btn-primary { /* Manage Expenses (Teal) */
+            background-color: #009688;
+            border-color: #009688;
+            box-shadow: 0 4px 15px rgba(0, 150, 136, 0.4);
+        }
+        .btn-success { /* Manage Income (Green) */
+            background-color: #4caf50;
+            border-color: #4caf50;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+        .btn-warning { /* Download Reports (Amber/Orange) */
+            background-color: #ffc107;
+            border-color: #ffc107;
+            color: #344759; /* Dark text for contrast */
+            box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+        }
+        .btn-danger { /* Logout (Red/Maroon) */
+            background-color: #d32f2f;
+            border-color: #d32f2f;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+        }
+
+        /* Hover Animation */
+        .btn-lg:hover {
+            transform: translateY(-4px) scale(1.01); /* Lift and subtle scale */
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); /* Stronger shadow */
+            filter: brightness(1.1); /* Slight color brightening */
+        }
+        
+        /* --- Footer Design (Fixed Bottom Bar) --- */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #004d40; /* Dark Teal (Matches header) */
+            color: #ffffff;
+            line-height: 50px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .footer .text-muted {
+            color: #b2dfdb !important;
+            font-size: 0.9rem;
+        }
+    </style>
 </head>
 <body>
 
+<header class="header">
+    Dashboard
+</header>
 <div class="dashboard-container">
-  <h2>Welcome to Your Dashboard</h2>
+    <div class="dashboard-card">
+        <h2>Welcome to Your Dashboard</h2>
 
-  <button onclick="location.href='/expenses-page/'" class="btn btn-primary btn-lg">💰 Manage Expenses</button>
-  <button onclick="location.href='/income-page/'" class="btn btn-success btn-lg">💵 Manage Income</button>
-  <button onclick="location.href='/download-page/'" class="btn btn-warning btn-lg">📥 Download Reports</button>
-  <button onclick="logout()" class="btn btn-danger btn-lg">🚪 Logout</button>
-</div>
+        <button onclick="location.href='/expenses-page/'" class="btn btn-primary btn-lg">💰 Manage Expenses</button>
+        <button onclick="location.href='/income-page/'" class="btn btn-success btn-lg">💵 Manage Income</button>
+        <button onclick="location.href='/download-page/'" class="btn btn-warning btn-lg">📥 Download Reports</button>
+        <button onclick="logout()" class="btn btn-danger btn-lg">🚪 Logout</button>
+    </div>
+    </div>
 
+<footer class="footer">
+    <div class="container text-center">
+        <span class="text-muted">© 2025 Personal Expense Tracker. All rights reserved.</span>
+    </div>
+</footer>
 <script>
-  // Check if token exists
-  const token = localStorage.getItem("access_token");
-  if (!token) {
-    alert("You must be logged in.");
-    window.location.href = "/login-page/";
-  }
+    // Check if token exists
+    const token = localStorage.getItem("access_token");
+    if (!token) {
+        // Use a less intrusive message style
+        console.warn("User not logged in. Redirecting."); 
+        window.location.href = "/login-page/";
+    }
 
-  function logout() {
-    localStorage.removeItem("access_token");
-    localStorage.removeItem("refresh_token");
-    window.location.href = "/login-page/";
-  }
+    function logout() {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("refresh_token");
+        window.location.href = "/login-page/";
+    }
 </script>
 
 </body>
