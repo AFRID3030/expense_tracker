@@ -20,6 +20,15 @@ DATABASES = {
     'default': dj_database_url.config(default=os.getenv('DATABASE_URL'))
 }
 
+
+
+
+
+
+
+
+
+
 #from personal_expense_tracker.personal_expense_tracker.settings import REST_FRAMEWORK
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
