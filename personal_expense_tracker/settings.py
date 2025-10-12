@@ -21,15 +21,7 @@ DATABASES = {
 }
 
 
-
-
-
-
-
-
-
-
-#from personal_expense_tracker.personal_expense_tracker.settings import REST_FRAMEWORK
+# from personal_expense_tracker.personal_expense_tracker.settings import REST_FRAMEWORK
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -89,7 +81,6 @@ SIMPLE_JWT = {
 }
 
 
-
 ROOT_URLCONF = 'personal_expense_tracker.urls'
 
 TEMPLATES = [
@@ -122,10 +113,17 @@ WSGI_APPLICATION = 'personal_expense_tracker.wsgi.application'
 # }
 
 DATABASES = {
-    'default': dj_database_url.config(default='sqlite:///db.sqlite3')
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": "expenses",
+        "USER": "postgres",
+        #  'PASSWORD':'Gouse@1725',
+        "PASSWORD": "PenPocket",
+        "HOST": "platform-db.c3gkokgmwyse.eu-north-1.rds.amazonaws.com",
+        #  'HOST': 'localhost',  # Use 'localhost' for local development
+        "PORT": "5432",
+    }
 }
-
-
 
 
 """DATABASES = {
@@ -180,17 +178,7 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 
 
-
-
-
-
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-
-
-
-
-
