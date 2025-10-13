@@ -1,258 +1,481 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Income - Expense Tracker</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    body {
-      background-color: #f8f9fa;
-      padding: 30px;
-    }
-    .container {
-      max-width: 900px;
-      margin: auto;
-    }
-    .income-table th, .income-table td {
-      text-align: center;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>Income - Expense Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Global Styles & Body - Premium Gradient Background */
+        body {
+            /* A clean, modern blue-to-white gradient for depth */
+            background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #344759;
+            /* Padding for fixed header and footer */
+            padding-top: 70px;
+            padding-bottom: 70px;
+            transition: background 0.6s ease-in-out;
+            min-height: 100vh;
+        }
+
+        /* --- Header Design (Fixed Top Bar) --- */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 60px;
+            background-color: #004d40; /* Dark Teal */
+            color: #ffffff;
+            line-height: 60px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            padding-left: 20px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* --- Container and Form Card Styling --- */
+        .container {
+            max-width: 900px;
+            margin: auto;
+            margin-top: 20px; 
+        }
+
+        .income-form-card {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(46, 61, 73, 0.1);
+            transition: box-shadow 0.3s ease;
+        }
+
+        .income-form-card:hover {
+            box-shadow: 0 8px 30px rgba(46, 61, 73, 0.15);
+        }
+
+        /* --- Input & Select Field Styling --- */
+        .form-control, .form-select {
+            border-radius: 8px;
+            padding: 10px 15px;
+            border: 1px solid #ced4da;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #009688; /* Teal focus glow */
+            box-shadow: 0 0 0 0.25rem rgba(0, 150, 136, 0.25);
+        }
+
+        /* --- Add/Update Button Styling and Animation --- */
+        .btn-primary {
+            background-color: #009688; /* Vibrant Teal */
+            border-color: #009688;
+            font-weight: 600;
+            padding: 10px 0;
+            border-radius: 8px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0, 150, 136, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: #00796b; /* Darker teal on hover */
+            border-color: #00796b;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(0, 150, 136, 0.5);
+        }
+        
+        /* Loading State */
+        .btn-primary:disabled {
+            opacity: 0.8;
+            cursor: not-allowed;
+            background-color: #00796b !important; 
+            border-color: #00796b !important;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(0, 150, 136, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(0, 150, 136, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(0, 150, 136, 0); }
+        }
+
+        /* --- Table Styling --- */
+        .income-table {
+            margin-top: 30px;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 12px;
+            overflow: hidden; /* Ensures rounded corners work */
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            background: #ffffff;
+        }
+
+        .income-table th {
+            background-color: #00796b; /* Rich Teal Header */
+            color: #ffffff;
+            font-weight: 700;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .income-table td {
+            text-align: center;
+            padding: 12px;
+            vertical-align: middle;
+        }
+        
+        /* Zebra striping for better readability */
+        .income-table tbody tr:nth-child(even) {
+            background-color: #f8fcfc;
+        }
+
+        /* Highlight the row being updated/added (Optimistic UI) */
+        .income-table tbody tr.optimistic {
+            background-color: #e0f2f1; /* Light teal highlight */
+            opacity: 0.8;
+            transition: opacity 0.5s ease;
+        }
+
+        /* Action Buttons */
+        .btn-warning, .btn-danger {
+            border-radius: 6px;
+            font-weight: 500;
+            transition: transform 0.2s;
+        }
+        .btn-warning:hover, .btn-danger:hover {
+            transform: translateY(-1px);
+        }
+
+        /* Title Styling */
+        .mb-4.text-center {
+            color: #004d40;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        /* Back Button */
+        .btn-secondary {
+            background-color: #607d8b;
+            border-color: #607d8b;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .btn-secondary:hover {
+            background-color: #455a64;
+            border-color: #455a64;
+            transform: translateY(-1px);
+        }
+
+        /* --- Footer Design (Fixed Bottom Bar) --- */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 50px;
+            background-color: #004d40; /* Dark Teal (Matches header) */
+            color: #ffffff;
+            line-height: 50px;
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        .footer .text-muted {
+            color: #b2dfdb !important;
+            font-size: 0.9rem;
+            display: inline-block;
+            line-height: 1.2; 
+        }
+
+    </style>
 </head>
 <body>
 
+<header class="header">
+    Income Tracker - Overview
+</header>
 <div class="container">
-  <h2 class="mb-4 text-center">Your Income</h2>
+    <h2 class="mb-4 text-center">Your Income</h2>
 
-  <!-- Income Form -->
-  <form id="income-form" class="mb-4">
-    <div class="row">
-      <div class="col-md-4">
-        <!-- Changed from text to select with default options -->
-        <select id="source" class="form-control" required>
-          <option value="">Select Source</option>
-          <option value="Salary">Salary</option>
-          <option value="Mutual Funds">Mutual Funds</option>
-          <option value="Rent">Rent</option>
-          <option value="Bonus">Bonus</option>
-          <option value="Freelance">Freelance</option>
-          <option value="Interest Income">Interest Income</option>
-          <option value="Dividends">Dividends</option>
-          <option value="Other">Other</option>
-        </select>
-      </div>
-      <div class="col-md-3">
-        <input type="number" id="amount" class="form-control" placeholder="Amount" required>
-      </div>
-      <div class="col-md-3">
-        <input type="text" id="notes" class="form-control" placeholder="Notes">
-      </div>
-      <div class="col-md-2">
-        <button type="submit" class="btn btn-primary w-100">Add</button>
-      </div>
+    <div class="income-form-card">
+        <form id="income-form" class="mb-4">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <select id="source" class="form-select" required>
+                        <option value="">Select Source</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Mutual Funds">Mutual Funds</option>
+                        <option value="Rent">Rent</option>
+                        <option value="Bonus">Bonus</option>
+                        <option value="Freelance">Freelance</option>
+                        <option value="Interest Income">Interest Income</option>
+                        <option value="Dividends">Dividends</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <input type="number" id="amount" class="form-control" placeholder="Amount" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="text" id="notes" class="form-control" placeholder="Notes">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-primary w-100" id="submitButton">Add</button>
+                </div>
+            </div>
+        </form>
     </div>
-  </form>
+    <table class="table table-bordered income-table">
+        <thead>
+            <tr>
+                <th>Source</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="income-table-body">
+            </tbody>
+    </table>
+        <button onclick="goBack()" class="btn btn-secondary mt-3">⬅️ Back to Dashboard</button>
 
-  <!-- Income Table -->
-  <table class="table table-bordered income-table">
-    <thead>
-      <tr>
-        <th>Source</th>
-        <th>Amount</th>
-        <th>Date</th>
-        <th>Notes</th>
-        <th>Actions</th>
-      </tr>
-    </thead>
-    <tbody id="income-table-body">
-      <!-- Income will be rendered here -->
-    </tbody>
-  </table>
-
-  <!-- Download Section
-  <div class="mt-4">
-    <h5>Download Monthly Income</h5>
-    <div class="row g-2">
-      <div class="col-md-3">
-        <input type="number" id="download-month" class="form-control" placeholder="Month (MM)" min="1" max="12">
-      </div>
-      <div class="col-md-3">
-        <input type="number" id="download-year" class="form-control" placeholder="Year (YYYY)">
-      </div>
-      <div class="col-md-3">
-        <button onclick="downloadIncomeReport()" class="btn btn-success w-100">Download</button>
-      </div>
-    </div>
-  </div>-->
-
-  <button onclick="goBack()" class="btn btn-secondary mt-3">⬅️ Back to Dashboard</button>
 </div>
 
+<footer class="footer">
+    <div class="container">
+        <span class="text-muted">© 2025 Personal Income Tracker. All rights reserved.</span>
+    </div>
+</footer>
 <script>
-  let selectedIncomeId = null;
+    // --- JS Logic with Optimistic UI for FAST Data Updates ---
+    let selectedIncomeId = null;
 
-  function getAccessToken() {
-    return localStorage.getItem("access_token");
-  }
-
-  function getRefreshToken() {
-    return localStorage.getItem("refresh_token");
-  }
-
-  async function refreshAccessToken() {
-    const response = await fetch("/api/token/refresh/", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ refresh: getRefreshToken() })
-    });
-
-    if (response.ok) {
-      const data = await response.json();
-      localStorage.setItem("access_token", data.access);
-      return data.access;
-    } else {
-      localStorage.clear();
-      window.location.href = "/login-page/";
-    }
-  }
-
-  async function fetchWithAuth(url, options = {}) {
-    options.headers = options.headers || {};
-    options.headers["Authorization"] = `Bearer ${getAccessToken()}`;
-
-    let response = await fetch(url, options);
-
-    if (response.status === 401) {
-      const newToken = await refreshAccessToken();
-      options.headers["Authorization"] = `Bearer ${newToken}`;
-      response = await fetch(url, options);
+    function getAccessToken() {
+        return localStorage.getItem("access_token");
     }
 
-    return response;
-  }
+    function getRefreshToken() {
+        return localStorage.getItem("refresh_token");
+    }
 
-  const incomeTableBody = document.getElementById("income-table-body");
-  const incomeForm = document.getElementById("income-form");
-
-  function fetchIncomes() {
-    fetchWithAuth("/api/income/")
-      .then(res => res.json())
-      .then(data => {
-        incomeTableBody.innerHTML = "";
-        data.forEach(income => {
-          const row = `
-            <tr>
-              <td>${income.source}</td>
-              <td>${income.amount}</td>
-              <td>${income.date}</td>
-              <td>${income.notes || ""}</td>
-              <td>
-                <button onclick="editIncome(${income.id}, '${income.source}', ${income.amount}, '${income.notes || ""}')" class="btn btn-sm btn-warning me-1">Edit</button>
-                <button onclick="deleteIncome(${income.id})" class="btn btn-sm btn-danger">Delete</button>
-              </td>
-            </tr>
-          `;
-          incomeTableBody.innerHTML += row;
+    async function refreshAccessToken() {
+        const response = await fetch("/api/token/refresh/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ refresh: getRefreshToken() })
         });
-      });
-  }
 
-  function editIncome(id, source, amount, notes) {
-    document.getElementById("source").value = source;
-    document.getElementById("amount").value = amount;
-    document.getElementById("notes").value = notes;
-    selectedIncomeId = id;
-    document.querySelector("#income-form button[type='submit']").innerText = "Update";
-  }
-
-  incomeForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const data = {
-      source: document.getElementById("source").value,
-      amount: document.getElementById("amount").value,
-      notes: document.getElementById("notes").value
-    };
-
-    let url = "/api/income/";
-    let method = "POST";
-
-    if (selectedIncomeId) {
-      url += `${selectedIncomeId}/`;
-      method = "PUT";
+        if (response.ok) {
+            const data = await response.json();
+            localStorage.setItem("access_token", data.access);
+            return data.access;
+        } else {
+            localStorage.clear();
+            window.location.href = "/login-page/";
+        }
     }
 
-    fetchWithAuth(url, {
-      method,
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data)
-    })
-    .then(res => {
-      if (res.ok) {
-        fetchIncomes();
+    async function fetchWithAuth(url, options = {}) {
+        options.headers = options.headers || {};
+        options.headers["Authorization"] = `Bearer ${getAccessToken()}`;
+
+        let response = await fetch(url, options);
+
+        if (response.status === 401) {
+            const newToken = await refreshAccessToken();
+            options.headers["Authorization"] = `Bearer ${newToken}`;
+            response = await fetch(url, options);
+        }
+
+        return response;
+    }
+
+    const incomeTableBody = document.getElementById("income-table-body");
+    const incomeForm = document.getElementById("income-form");
+    const submitButton = document.getElementById("submitButton");
+
+    function fetchIncomes() {
+        fetchWithAuth("/api/income/")
+            .then(res => res.json())
+            .then(data => {
+                incomeTableBody.innerHTML = "";
+                data.forEach(income => {
+                    const row = document.createElement('tr');
+                    row.id = `income-row-${income.id}`; // Add ID for easy targeting
+                    row.innerHTML = `
+                        <td>${income.source}</td>
+                        <td>${income.amount}</td>
+                        <td>${income.date}</td>
+                        <td>${income.notes || ""}</td>
+                        <td>
+                            <button onclick="editIncome(${income.id}, '${income.source.replace(/'/g, "\\'")}', ${income.amount}, '${income.notes ? income.notes.replace(/'/g, "\\'") : ""}')" class="btn btn-sm btn-warning me-1">Edit</button>
+                            <button onclick="deleteIncome(${income.id})" class="btn btn-sm btn-danger">Delete</button>
+                        </td>
+                    `;
+                    incomeTableBody.appendChild(row);
+                });
+            });
+    }
+
+    function editIncome(id, source, amount, notes) {
+        document.getElementById("source").value = source;
+        document.getElementById("amount").value = amount;
+        document.getElementById("notes").value = notes;
+        selectedIncomeId = id;
+        submitButton.innerText = "Update";
+    }
+
+    // Helper function to create/update a row for optimistic UI
+    function createOptimisticRow(id, data, method) {
+        const dateString = new Date().toISOString().split('T')[0];
+        const rowHTML = `
+            <td>${data.source}</td>
+            <td>${data.amount}</td>
+            <td>${dateString}</td>
+            <td>${data.notes || ""}</td>
+            <td>
+                <button class="btn btn-sm btn-warning me-1" disabled>...</button>
+                <button class="btn btn-sm btn-danger" disabled>...</button>
+            </td>
+        `;
+
+        let rowElement;
+        if (method === 'POST') {
+            // Create and prepend a new row with a temporary ID
+            rowElement = document.createElement('tr');
+            rowElement.id = `temp-income-row-${Date.now()}`;
+            rowElement.classList.add('optimistic');
+            rowElement.innerHTML = rowHTML;
+            incomeTableBody.prepend(rowElement);
+        } else if (method === 'PUT') {
+            // Find the existing row and update its content
+            rowElement = document.getElementById(`income-row-${id}`);
+            if (rowElement) {
+                // Store original HTML for rollback
+                rowElement.dataset.originalHtml = rowElement.innerHTML;
+                rowElement.innerHTML = rowHTML;
+                rowElement.classList.add('optimistic');
+            }
+        }
+        return rowElement;
+    }
+
+    incomeForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Check if form data is valid before starting optimistic update
+        if (!incomeForm.checkValidity()) {
+             incomeForm.reportValidity();
+             return; 
+        }
+
+        // 1. Start Loading State (Animation Trigger)
+        submitButton.disabled = true;
+        const method = selectedIncomeId ? "PUT" : "POST";
+        submitButton.innerHTML = method === "PUT" ? 
+            '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Updating...' : 
+            '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...';
+
+        const data = {
+            source: document.getElementById("source").value,
+            amount: document.getElementById("amount").value,
+            notes: document.getElementById("notes").value
+        };
+        
+        let url = "/api/income/";
+        let id = selectedIncomeId;
+
+        if (id) {
+            url += `${id}/`;
+        }
+        
+        // 2. OPTIMISTIC UI: Update the table IMMEDIATELY for fast feedback
+        const optimisticRow = createOptimisticRow(id, data, method);
+        
+        // Reset form controls immediately after grabbing data
         incomeForm.reset();
         selectedIncomeId = null;
-        document.querySelector("#income-form button[type='submit']").innerText = "Add";
-      } else {
-        alert("Failed to save income.");
-      }
+        // The finally block will handle the final button state, but we reset the text here.
+
+        fetchWithAuth(url, {
+            method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(res => {
+            if (res.ok) {
+                // Success: Re-fetch to confirm the new state (get real ID/date) and remove 'optimistic' class
+                fetchIncomes(); 
+            } else {
+                alert("Failed to save income. Reverting local changes.");
+                // Rollback: If failed, remove the temp row or revert the updated row
+                if (method === 'POST' && optimisticRow) {
+                    optimisticRow.remove();
+                } else if (method === 'PUT' && optimisticRow && optimisticRow.dataset.originalHtml) {
+                    optimisticRow.innerHTML = optimisticRow.dataset.originalHtml;
+                    optimisticRow.classList.remove('optimistic');
+                }
+            }
+        })
+        .catch(error => {
+            alert("A network error occurred. Failed to save income. Reverting local changes.");
+            // Rollback on network error
+            if (method === 'POST' && optimisticRow) {
+                optimisticRow.remove();
+            } else if (method === 'PUT' && optimisticRow && optimisticRow.dataset.originalHtml) {
+                optimisticRow.innerHTML = optimisticRow.dataset.originalHtml;
+                optimisticRow.classList.remove('optimistic');
+            }
+        })
+        .finally(() => {
+            // 3. End Loading State
+            submitButton.disabled = false;
+            submitButton.innerText = "Add"; // Reset button text
+        });
     });
-  });
 
-  function deleteIncome(id) {
-    if (!confirm("Are you sure you want to delete this income?")) return;
+    function deleteIncome(id) {
+        if (!confirm("Are you sure you want to delete this income?")) return;
+        
+        // Optimistic Deletion
+        const rowToDelete = document.getElementById(`income-row-${id}`);
+        let originalDisplay = '';
+        if (rowToDelete) {
+            originalDisplay = rowToDelete.style.display;
+            rowToDelete.style.display = 'none'; // Hide row immediately
+        }
 
-    fetchWithAuth(`/api/income/${id}/`, {
-      method: "DELETE"
-    })
-    .then(res => {
-      if (res.ok) {
+        fetchWithAuth(`/api/income/${id}/`, { method: "DELETE" })
+            .then(res => {
+                if (res.ok) {
+                    // Finalize deletion
+                    if (rowToDelete) rowToDelete.remove();
+                } else {
+                    alert("Failed to delete.");
+                    // Rollback deletion
+                    if (rowToDelete) rowToDelete.style.display = originalDisplay;
+                }
+            })
+            .catch(() => {
+                alert("A network error occurred. Failed to delete.");
+                // Rollback deletion on error
+                if (rowToDelete) rowToDelete.style.display = originalDisplay;
+            });
+    }
+
+    function goBack() {
+        window.location.href = "/dashboard-page/";
+    }
+
+    if (!getAccessToken() || !getRefreshToken()) {
+        alert("You must be logged in.");
+        window.location.href = "/login-page/";
+    } else {
         fetchIncomes();
-      } else {
-        alert("Failed to delete.");
-      }
-    });
-  }
-
-  async function downloadIncomeReport() {
-    const month = document.getElementById("download-month").value;
-    const year = document.getElementById("download-year").value;
-
-    if (!month || !year) {
-      alert("Please enter both month and year.");
-      return;
     }
-
-    const response = await fetchWithAuth(`/api/download-income/?month=${month}&year=${year}`, {
-      method: "GET"
-    });
-
-    if (!response.ok) {
-      alert("Failed to download file.");
-      return;
-    }
-
-    const blob = await response.blob();
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `income_${month}_${year}.xlsx`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
-
-  function goBack() {
-    window.location.href = "/dashboard-page/";
-  }
-
-  if (!getAccessToken() || !getRefreshToken()) {
-    alert("You must be logged in.");
-    window.location.href = "/login-page/";
-  } else {
-    fetchIncomes();
-  }
 </script>
 
 </body>
