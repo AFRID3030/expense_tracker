@@ -1,0 +1,133 @@
+/* Global Styles & Body - Premium Gradient Background */
+body {
+    background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #344759;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    transition: background 0.6s ease-in-out;
+    min-height: 100vh;
+}
+
+/* Header Design (Fixed Top Bar) */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #004d40;
+    color: #ffffff;
+    line-height: 60px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    padding-left: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Container and Card Styling */
+.container {
+    margin-top: 0;
+    max-width: 500px;
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-card {
+    background: #ffffff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(46, 61, 73, 0.15), 0 0 0 5px rgba(255, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+}
+
+.form-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(46, 61, 73, 0.25), 0 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.form-card h2 {
+    color: #00796b;
+    font-weight: 700;
+    margin-bottom: 1.5rem !important;
+}
+
+/* Input Field Styling */
+.form-control {
+    border-radius: 8px;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-control:focus {
+    border-color: #009688;
+    box-shadow: 0 0 0 0.25rem rgba(0, 150, 136, 0.25);
+}
+
+/* Button Styling and Animation */
+.btn-primary {
+    background-color: #009688;
+    border-color: #009688;
+    font-weight: 600;
+    padding: 12px 0;
+    border-radius: 30px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 150, 136, 0.4);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #00796b;
+    border-color: #00796b;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 150, 136, 0.6);
+}
+
+.btn-primary:disabled {
+    opacity: 0.8;
+    cursor: not-allowed;
+    background-color: #00796b !important;
+    border-color: #00796b !important;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 150, 136, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 150, 136, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 150, 136, 0); }
+}
+
+/* Link to Login */
+.mt-3 a {
+    color: #00796b;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.mt-3 a:hover {
+    color: #004d40;
+    text-decoration: underline;
+}
+
+/* Footer Design (Fixed Bottom Bar) */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #004d40;
+    color: #ffffff;
+    line-height: 50px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.footer .text-muted {
+    color: #b2dfdb !important;
+    font-size: 0.9rem;
+}

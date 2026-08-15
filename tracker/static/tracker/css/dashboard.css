@@ -1,0 +1,119 @@
+/* Global Styles & Body - Premium Gradient Background */
+body {
+    background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #344759;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    transition: background 0.6s ease-in-out;
+    min-height: 100vh;
+}
+
+/* Header Design (Fixed Top Bar) */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #004d40;
+    color: #ffffff;
+    line-height: 60px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    padding-left: 20px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Dashboard Card Container */
+.dashboard-container {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    max-width: 550px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(46, 61, 73, 0.15), 0 0 0 5px rgba(255, 255, 255, 0.5);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 100%;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(46, 61, 73, 0.25), 0 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+.dashboard-card h2 {
+    color: #00796b;
+    font-weight: 700;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Button Styling and Animation */
+.btn-lg {
+    width: 100%;
+    margin: 15px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 15px 0;
+    border-radius: 30px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-primary {
+    background-color: #009688;
+    border-color: #009688;
+    box-shadow: 0 4px 15px rgba(0, 150, 136, 0.4);
+}
+
+.btn-success {
+    background-color: #4caf50;
+    border-color: #4caf50;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #344759;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.4);
+}
+
+.btn-danger {
+    background-color: #d32f2f;
+    border-color: #d32f2f;
+    box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+}
+
+.btn-lg:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Footer Design (Fixed Bottom Bar) */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #004d40;
+    color: #ffffff;
+    line-height: 50px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+.footer .text-muted {
+    color: #b2dfdb !important;
+    font-size: 0.9rem;
+}

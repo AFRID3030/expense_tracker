@@ -1,0 +1,107 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Logout Container */
+.logout-container {
+    width: 100%;
+    max-width: 450px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Logout Card */
+.logout-card {
+    background: #ffffff;
+    padding: 50px 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 
+        0 15px 35px rgba(46, 61, 73, 0.15),
+        0 0 0 5px rgba(255, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.logout-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 
+        0 20px 45px rgba(46, 61, 73, 0.25),
+        0 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Icon */
+.logout-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 1s infinite;
+}
+
+/* Heading */
+.logout-card h3 {
+    color: #004d40;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+/* Description */
+.logout-card p {
+    color: #607d8b;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* Spinner */
+.spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 0.3rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .logout-card {
+        padding: 35px 25px;
+    }
+    
+    .logout-card h3 {
+        font-size: 1.5rem;
+    }
+    
+    .logout-icon {
+        font-size: 3rem;
+    }
+}

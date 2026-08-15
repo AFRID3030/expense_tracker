@@ -1,0 +1,107 @@
+/* Global Styles & Body - Adding a subtle gradient background */
+body {
+    background: linear-gradient(135deg, #e9ecef 0%, #ffffff 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #343a40;
+    padding-top: 70px;
+    padding-bottom: 70px;
+    transition: background 0.5s ease-in-out;
+}
+
+/* Header Design - Brighter color to stand out */
+.header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #17a2b8;
+    color: #ffffff;
+    line-height: 60px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.header .app-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-left: 20px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+/* Welcome Container - More prominent card design with animation */
+.welcome-container {
+    min-height: calc(100vh - 110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 40px;
+    margin: 0 auto;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.welcome-container:hover {
+    transform: translateY(-8px) scale(1.01);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+/* Heading Style - Primary brand color with greater depth */
+.welcome-container h1 {
+    color: #007bff;
+    font-weight: 700;
+    margin-bottom: 2.5rem !important;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Button Styles - Adding a subtle initial glow */
+.btn-custom {
+    width: 280px;
+    margin: 15px 10px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding: 14px 0;
+    border-radius: 30px;
+    letter-spacing: 0.5px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+/* Animation: Button Hover Effect - More dynamic */
+.btn-custom:hover {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    filter: brightness(1.1);
+}
+
+/* Footer Design - Matches header color for visual balance */
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 50px;
+    background-color: #17a2b8;
+    color: #ffffff;
+    line-height: 50px;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.footer .text-muted {
+    color: #c0f4ff !important;
+    font-size: 0.9rem;
+}

@@ -11,6 +11,9 @@ from rest_framework.permissions import IsAuthenticated
 from openpyxl import Workbook
 from rest_framework.permissions import AllowAny
 from datetime import datetime
+from django.core.mail import send_mail
+from django.conf import settings
+import logging
 
 
 class ExpenseViewSet(viewsets.ModelViewSet):
@@ -32,7 +35,18 @@ class ExpenseViewSet(viewsets.ModelViewSet):
 def register_user(request):
     serializer = RegisterSerializer(data=request.data)
     if serializer.is_valid():
-        serializer.save()
+        user = serializer.save()
+
+        # Send welcome email (best-effort) and log any issues
+        try:
+            subject = 'Welcome to Personal Expense Tracker'
+            message = f"Hello {user.username},\n\nThank you for registering for Personal Expense Tracker. You can log in at /login-page/.\n\nBest regards,\nThe Expense Tracker Team"
+            from_email = settings.DEFAULT_FROM_EMAIL
+            recipient_list = [user.email]
+            send_mail(subject, message, from_email, recipient_list, fail_silently=False)
+        except Exception as e:
+            logging.exception('Failed to send welcome email to %s: %s', user.email, str(e))
+
         return Response({'message': 'User registered successfully.'}, status=status.HTTP_201_CREATED)
     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 #EXpense GET,POST
@@ -207,18 +221,26 @@ from django.shortcuts import render
 
 def welcome(request):
     return render(request, 'welcome.html')
+
 def register_page(request):
     return render(request, 'register.html')
+
 def login_page(request):
     return render(request, 'login.html')
-    return render(request, 'login.html')
+
 def dashboard(request):
     return render(request, 'dashboard.html')
+
 def expenses_page(request):
     return render(request, "expenses-page.html")
+
 def income_page(request):
     return render(request, "income_page.html")
+
 def download_page(request):
     return render(request, 'download_report.html')
 
+# Add this new view
+def logout_page(request):
+    return render(request, 'logout.html')
 
