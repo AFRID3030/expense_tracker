@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Welcome | Expense Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     {% load static %}
@@ -9,21 +10,29 @@
 </head>
 <body>
 
-<header class="header">
-    <div class="container-fluid">
-        <span class="app-name">Expenses and Income Tracking</span>
+<div class="welcome-container">
+    <div class="welcome-card">
+        <span class="welcome-icon">💰</span>
+        <h1>ExpenseTracker</h1>
+        <p>
+            Take control of your finances. Track expenses, monitor income, 
+            and generate insightful reports — all in one place.
+        </p>
+
+        <div class="btn-group">
+            <a href="/register-page/" class="btn btn-register">
+                <span>🚀</span> Get Started
+            </a>
+            <a href="/login-page/" class="btn btn-login">
+                <span>🔐</span> I already have an account
+            </a>
+        </div>
     </div>
-</header>
-<div class="welcome-container text-center">
-    <h1 class="mb-4">Welcome to Personal Expense Tracker</h1>
-    <a href="/register-page/" class="btn btn-primary btn-custom">Register</a>
-    <a href="/login-page/" class="btn btn-success btn-custom">Login</a>
+
+    <div class="welcome-footer">
+        © 2025 ExpenseTracker — Smart financial management
+    </div>
 </div>
 
-<footer class="footer">
-    <div class="container text-center">
-        <span class="text-muted">© 2025 Personal Expense Tracker. All rights reserved.</span>
-    </div>
-</footer>
 </body>
 </html>

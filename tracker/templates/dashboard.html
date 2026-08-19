@@ -2,44 +2,73 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dashboard - Expense Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Expense Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     {% load static %}
     <link rel="stylesheet" href="{% static 'tracker/css/dashboard.css' %}">
 </head>
 <body>
 
+<!-- Header -->
 <header class="header">
-    Dashboard
+    <div class="logo">
+        <span class="logo-icon">📊</span>
+        ExpenseTracker
+    </div>
+    <div class="header-right">
+        <span class="user-badge">👤 {{ user.username|default:"User" }}</span>
+    </div>
 </header>
 
+<!-- Main Content -->
 <div class="dashboard-container">
-    <div class="dashboard-card">
-        <h2>Welcome to Your Dashboard</h2>
+    <div class="dashboard-grid">
+        <!-- Expense Card -->
+        <div class="dashboard-card">
+            <span class="card-icon">💰</span>
+            <h3>Manage Expenses</h3>
+            <p>Track your spending habits</p>
+            <button onclick="location.href='/expenses-page/'" class="btn-modern btn-expense">
+                View Expenses →
+            </button>
+        </div>
 
-        <button onclick="location.href='/expenses-page/'" class="btn btn-primary btn-lg">
-            💰 Manage Expenses
-        </button>
-        
-        <button onclick="location.href='/income-page/'" class="btn btn-success btn-lg">
-            💵 Manage Income
-        </button>
-        
-        <button onclick="location.href='/download-page/'" class="btn btn-warning btn-lg">
-            📥 Download Reports
-        </button>
-        
-        <!-- Updated: Redirects to logout page instead of direct logout -->
-        <button onclick="location.href='/logout-page/'" class="btn btn-danger btn-lg">
-            🚪 Logout
-        </button>
+        <!-- Income Card -->
+        <div class="dashboard-card">
+            <span class="card-icon">💵</span>
+            <h3>Manage Income</h3>
+            <p>Monitor your earnings</p>
+            <button onclick="location.href='/income-page/'" class="btn-modern btn-income">
+                View Income →
+            </button>
+        </div>
+
+        <!-- Reports Card - Full Width -->
+        <div class="dashboard-card full-width">
+            <span class="card-icon">📥</span>
+            <h3>Download Reports</h3>
+            <p>Export your financial data</p>
+            <button onclick="location.href='/download-page/'" class="btn-modern btn-reports">
+                Generate Reports →
+            </button>
+        </div>
+
+        <!-- Logout Card - Full Width -->
+        <div class="dashboard-card full-width" style="margin-top: -8px;">
+            <span class="card-icon">🚪</span>
+            <h3>Logout</h3>
+            <p>Securely end your session</p>
+            <button onclick="location.href='/logout-page/'" class="btn-modern btn-logout">
+                Logout →
+            </button>
+        </div>
     </div>
 </div>
 
+<!-- Footer -->
 <footer class="footer">
-    <div class="container text-center">
-        <span class="text-muted">© 2025 Personal Expense Tracker. All rights reserved.</span>
-    </div>
+    <span class="footer-text">© 2025 <span>ExpenseTracker</span> — All rights reserved</span>
 </footer>
 
 <script src="{% static 'tracker/js/dashboard.js' %}"></script>

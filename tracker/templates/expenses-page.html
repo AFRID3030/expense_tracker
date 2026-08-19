@@ -2,69 +2,141 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Expenses - Expense Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expenses | Expense Tracker</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     {% load static %}
     <link rel="stylesheet" href="{% static 'tracker/css/expenses-page.css' %}">
+    <style>
+        /* Currency input with ₹ symbol */
+        .currency-input-wrapper {
+            position: relative;
+        }
+        .currency-input-wrapper .currency-symbol {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: 600;
+            color: #6b7a8f;
+            font-size: 0.95rem;
+        }
+        .currency-input-wrapper .form-control {
+            padding-left: 32px;
+        }
+        /* Amount column alignment */
+        .amount {
+            font-weight: 600;
+            color: #1a2332;
+            font-variant-numeric: tabular-nums;
+        }
+        .amount.positive {
+            color: #00b894;
+        }
+        .amount.negative {
+            color: #ef4444;
+        }
+    </style>
 </head>
 <body>
 
 <header class="header">
-    Expense Tracker - Overview
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <span class="page-title">💰 Manage Expenses</span>
+    <div style="width: 80px;"></div>
 </header>
-<div class="container">
-    <h2 class="mb-4 text-center">Your Expenses</h2>
 
+<div class="container">
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar">
+        <div class="stat-item">
+            <div class="stat-label">Total Spent</div>
+            <div class="stat-value" id="totalAmount">₹0.00</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Transactions</div>
+            <div class="stat-value" id="transactionCount">0</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-label">Average</div>
+            <div class="stat-value" id="averageAmount">₹0.00</div>
+        </div>
+    </div>
+
+    <!-- Form -->
     <div class="expense-form-card">
         <form id="expense-form">
-            <div class="row g-3">
-                <div class="col-md-3">
-                    <input type="text" id="title" class="form-control" placeholder="Title" required>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="title" class="form-control" placeholder="e.g. Groceries" required>
                 </div>
-                <div class="col-md-2">
-                    <input type="number" id="amount" class="form-control" placeholder="Amount" required>
+                <div class="form-group">
+                    <label>Amount (₹)</label>
+                    <div class="currency-input-wrapper">
+                        <span class="currency-symbol">₹</span>
+                        <input type="number" id="amount" class="form-control" placeholder="0.00" required step="0.01" min="0">
+                    </div>
                 </div>
-                <div class="col-md-3">
+                <div class="form-group">
+                    <label>Category</label>
                     <select id="category" class="form-select" required>
-                        <option value="">Select Category</option>
-                        <option value="Food">Food</option>
-                        <option value="Transport">Transport</option>
-                        <option value="Shopping">Shopping</option>
-                        <option value="Bills">Bills</option>
-                        <option value="Health">Health</option>
-                        <option value="Other">Other</option>
+                        <option value="">Select</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Transport">🚗 Transport</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Bills">📄 Bills</option>
+                        <option value="Health">🏥 Health</option>
+                        <option value="Other">📌 Other</option>
                     </select>
                 </div>
-                <div class="col-md-2">
-                    <input type="text" id="notes" class="form-control" placeholder="Notes (Optional)">
+                <div class="form-group">
+                    <label>Notes</label>
+                    <input type="text" id="notes" class="form-control" placeholder="Optional">
                 </div>
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100" id="submitButton">Add</button>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button type="submit" class="btn-submit" id="submitButton">
+                        <span>+</span> Add
+                    </button>
                 </div>
             </div>
         </form>
     </div>
-    <table class="table table-bordered expense-table">
-        <thead>
-            <tr>
-                <th>Title</th>
-                <th>Amount</th>
-                <th>Category</th>
-                <th>Date</th>
-                <th>Notes</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="expense-table-body">
-            </tbody>
-    </table>
-    <button onclick="goBack()" class="btn btn-secondary mt-3">⬅️ Back to Dashboard</button>
+
+    <!-- Table -->
+    <div class="table-card">
+        <div class="table-header">
+            <h4>All Expenses</h4>
+            <span class="count-badge" id="rowCount">0 entries</span>
+        </div>
+        <div style="overflow-x: auto;">
+            <table class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Amount (₹)</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Notes</th>
+                        <th style="text-align: center;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="expense-table-body">
+                    <!-- Dynamic rows -->
+                </tbody>
+            </table>
+        </div>
+        <div id="emptyState" class="empty-state" style="display: none;">
+            <div class="empty-icon">📭</div>
+            <h5>No expenses yet</h5>
+            <p>Start tracking your spending by adding an expense above.</p>
+        </div>
+    </div>
 </div>
 
 <footer class="footer">
-    <div class="container">
-        <span class="text-muted">© 2025 Personal Expense Tracker. All rights reserved.</span>
-    </div>
+    <span class="footer-text">© 2025 ExpenseTracker — Manage your finances</span>
 </footer>
 
 <script src="{% static 'tracker/js/expenses-page.js' %}"></script>

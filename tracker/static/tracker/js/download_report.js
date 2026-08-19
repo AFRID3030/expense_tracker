@@ -7,8 +7,12 @@ function getMonthYearQuery() {
     return query ? `?${query.slice(0, -1)}` : '';
 }
 
-function downloadFile(url, filename) {
+function downloadFile(url, filename, button) {
     const token = localStorage.getItem('access_token');
+    const originalText = button.innerHTML;
+    button.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span> Downloading...';
+    button.disabled = true;
+
     fetch(url, {
         method: 'GET',
         headers: { 'Authorization': 'Bearer ' + token }
@@ -25,18 +29,35 @@ function downloadFile(url, filename) {
         document.body.appendChild(a);
         a.click();
         a.remove();
+        window.URL.revokeObjectURL(fileUrl);
     })
-    .catch(error => alert('Error: ' + error.message));
+    .catch(error => {
+        alert('Error: ' + error.message);
+    })
+    .finally(() => {
+        button.innerHTML = originalText;
+        button.disabled = false;
+    });
 }
 
 function downloadExpense() {
-    downloadFile(`/api/download-expenses/${getMonthYearQuery()}`, 'expenses.xlsx');
+    const btn = document.querySelector('.btn-expense');
+    downloadFile(`/api/download-expenses/${getMonthYearQuery()}`, 'expenses.xlsx', btn);
 }
 
 function downloadIncome() {
-    downloadFile(`/api/download-income/${getMonthYearQuery()}`, 'income.xlsx');
+    const btn = document.querySelector('.btn-income');
+    downloadFile(`/api/download-income/${getMonthYearQuery()}`, 'income.xlsx', btn);
 }
 
 function goBack() {
     window.location.href = '/dashboard-page/';
 }
+
+// Set default year
+document.addEventListener('DOMContentLoaded', function() {
+    const yearInput = document.getElementById('year');
+    if (yearInput && !yearInput.value) {
+        yearInput.value = new Date().getFullYear();
+    }
+});

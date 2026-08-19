@@ -10,10 +10,23 @@ function performLogout() {
     // Clear sessionStorage if used
     sessionStorage.clear();
     
-    // Redirect after a short delay to show the animation
+    // Show a brief message before redirecting
+    const card = document.querySelector('.logout-card');
+    if (card) {
+        card.innerHTML = `
+            <div class="logout-icon">✅</div>
+            <h3>Logged out successfully!</h3>
+            <p class="text-muted">Redirecting to login page...</p>
+            <div style="margin-top: 16px;">
+                <div class="spinner" style="width: 30px; height: 30px;"></div>
+            </div>
+        `;
+    }
+    
+    // Redirect after a short delay
     setTimeout(() => {
         window.location.href = "/login-page/";
-    }, 1500);
+    }, 1200);
 }
 
 // Execute logout when page loads

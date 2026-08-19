@@ -1,4 +1,6 @@
-/* Global Styles */
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -6,8 +8,8 @@
 }
 
 body {
-    background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(145deg, #f0f2f5 0%, #dce1e8 100%);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
     min-height: 100vh;
     display: flex;
     align-items: center;
@@ -15,93 +17,176 @@ body {
     padding: 20px;
 }
 
-/* Logout Container */
 .logout-container {
     width: 100%;
-    max-width: 450px;
-    animation: fadeIn 0.6s ease-in-out;
+    max-width: 400px;
+    animation: fadeInScale 0.6s ease-out;
 }
 
-/* Logout Card */
-.logout-card {
-    background: #ffffff;
-    padding: 50px 40px;
-    border-radius: 20px;
-    text-align: center;
-    box-shadow: 
-        0 15px 35px rgba(46, 61, 73, 0.15),
-        0 0 0 5px rgba(255, 255, 255, 0.5);
-    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.logout-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 
-        0 20px 45px rgba(46, 61, 73, 0.25),
-        0 0 0 5px rgba(255, 255, 255, 0.8);
-}
-
-/* Icon */
-.logout-icon {
-    font-size: 4rem;
-    margin-bottom: 20px;
-    animation: bounce 1s infinite;
-}
-
-/* Heading */
-.logout-card h3 {
-    color: #004d40;
-    font-weight: 700;
-    margin-bottom: 10px;
-    font-size: 1.8rem;
-}
-
-/* Description */
-.logout-card p {
-    color: #607d8b;
-    font-size: 1rem;
-    margin-bottom: 25px;
-}
-
-/* Spinner */
-.spinner-border {
-    width: 3rem;
-    height: 3rem;
-    border-width: 0.3rem;
-}
-
-/* Animations */
-@keyframes fadeIn {
+@keyframes fadeInScale {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: scale(0.95);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: scale(1);
     }
 }
 
-@keyframes bounce {
-    0%, 100% {
-        transform: translateY(0);
-    }
-    50% {
-        transform: translateY(-10px);
-    }
+.logout-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 48px 40px;
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.3s ease;
 }
 
-/* Responsive Design */
+.logout-card:hover {
+    transform: translateY(-2px);
+}
+
+.logout-card .logout-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 12px;
+    animation: floatIcon 2s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.logout-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a2332;
+    margin: 0 0 6px;
+}
+
+.logout-card p {
+    color: #6b7a8f;
+    font-size: 0.95rem;
+    margin: 0 0 24px;
+}
+
+/* Spinner Animation */
+.logout-card .spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid rgba(239, 68, 68, 0.10);
+    border-top-color: #ef4444;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.logout-card .spinner-sm {
+    width: 28px;
+    height: 28px;
+    border-width: 3px;
+}
+
+/* Status message after logout */
+.logout-card .status-icon {
+    font-size: 3.2rem;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.logout-card .status-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #1a2332;
+    margin: 0 0 4px;
+}
+
+.logout-card .status-sub {
+    color: #6b7a8f;
+    font-size: 0.9rem;
+}
+
+/* Progress bar */
+.logout-card .progress-bar-container {
+    width: 100%;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.06);
+    border-radius: 4px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.logout-card .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ef4444, #f87171);
+    border-radius: 4px;
+    animation: progressAnim 1.2s ease-in-out forwards;
+}
+
+@keyframes progressAnim {
+    0% { width: 0%; }
+    30% { width: 40%; }
+    60% { width: 75%; }
+    100% { width: 100%; }
+}
+
+/* Responsive */
 @media (max-width: 480px) {
     .logout-card {
-        padding: 35px 25px;
+        padding: 36px 24px;
+        border-radius: 20px;
     }
-    
+    .logout-card .logout-icon {
+        font-size: 3.2rem;
+    }
     .logout-card h3 {
-        font-size: 1.5rem;
+        font-size: 1.3rem;
     }
-    
-    .logout-icon {
-        font-size: 3rem;
+    .logout-card p {
+        font-size: 0.85rem;
+    }
+    .logout-card .spinner {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(145deg, #1a2332 0%, #0f141e 100%);
+    }
+    .logout-card {
+        background: rgba(26, 35, 50, 0.85);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+    .logout-card h3 {
+        color: #e8ecf1;
+    }
+    .logout-card p {
+        color: #8a9aa8;
+    }
+    .logout-card .spinner {
+        border-color: rgba(239, 68, 68, 0.15);
+        border-top-color: #f87171;
+    }
+    .logout-card .progress-bar-container {
+        background: rgba(255, 255, 255, 0.06);
+    }
+    .logout-card .status-title {
+        color: #e8ecf1;
+    }
+    .logout-card .status-sub {
+        color: #8a9aa8;
     }
 }

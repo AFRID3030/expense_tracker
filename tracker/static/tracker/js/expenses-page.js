@@ -1,4 +1,37 @@
 let selectedExpenseId = null;
+let allExpenses = [];
+
+// Indian Currency Formatter
+function formatIndianCurrency(amount) {
+    return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(amount);
+}
+
+// Alternative manual formatting for better control
+function formatIndianCurrencyManual(amount) {
+    const num = Number(amount);
+    if (isNaN(num)) return '₹0.00';
+    
+    // Convert to string with 2 decimal places
+    let parts = num.toFixed(2).split('.');
+    let integerPart = parts[0];
+    const decimalPart = parts[1];
+    
+    // Format integer part with Indian comma system
+    const lastThree = integerPart.slice(-3);
+    const otherNumbers = integerPart.slice(0, -3);
+    if (otherNumbers !== '') {
+        integerPart = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + lastThree;
+    } else {
+        integerPart = lastThree;
+    }
+    
+    return `₹${integerPart}.${decimalPart}`;
+}
 
 function getAccessToken() {
     return localStorage.getItem("access_token");
@@ -43,24 +76,45 @@ async function fetchWithAuth(url, options = {}) {
 const expenseTableBody = document.getElementById("expense-table-body");
 const expenseForm = document.getElementById("expense-form");
 const submitButton = document.getElementById("submitButton");
+const emptyState = document.getElementById("emptyState");
+
+function updateStats(expenses) {
+    allExpenses = expenses;
+    const total = expenses.reduce((sum, e) => sum + parseFloat(e.amount), 0);
+    const count = expenses.length;
+    const avg = count > 0 ? total / count : 0;
+
+    document.getElementById("totalAmount").textContent = formatIndianCurrency(total);
+    document.getElementById("transactionCount").textContent = count;
+    document.getElementById("averageAmount").textContent = formatIndianCurrency(avg);
+    document.getElementById("rowCount").textContent = `${count} entries`;
+}
 
 function fetchExpenses() {
     fetchWithAuth("/api/expenses/")
         .then(res => res.json())
         .then(data => {
             expenseTableBody.innerHTML = "";
+            updateStats(data);
+
+            if (data.length === 0) {
+                emptyState.style.display = "block";
+                return;
+            }
+            emptyState.style.display = "none";
+
             data.forEach(expense => {
                 const row = document.createElement('tr');
                 row.id = `expense-row-${expense.id}`;
                 row.innerHTML = `
-                    <td>${expense.title}</td>
-                    <td>${expense.amount}</td>
-                    <td>${expense.category}</td>
+                    <td><strong>${expense.title}</strong></td>
+                    <td class="amount">${formatIndianCurrency(expense.amount)}</td>
+                    <td><span class="category-badge">${expense.category}</span></td>
                     <td>${expense.date}</td>
-                    <td>${expense.notes || ""}</td>
-                    <td>
-                        <button onclick="editExpense(${expense.id}, '${expense.title.replace(/'/g, "\\'")}', ${expense.amount}, '${expense.category}', '${expense.notes ? expense.notes.replace(/'/g, "\\'") : ""}')" class="btn btn-sm btn-warning me-1">Edit</button>
-                        <button onclick="deleteExpense(${expense.id})" class="btn btn-sm btn-danger">Delete</button>
+                    <td>${expense.notes || "—"}</td>
+                    <td style="text-align: center;">
+                        <button onclick="editExpense(${expense.id}, '${expense.title.replace(/'/g, "\\'")}', ${expense.amount}, '${expense.category}', '${expense.notes ? expense.notes.replace(/'/g, "\\'") : ""}')" class="btn-action edit">✏️</button>
+                        <button onclick="deleteExpense(${expense.id})" class="btn-action delete">🗑️</button>
                     </td>
                 `;
                 expenseTableBody.appendChild(row);
@@ -74,20 +128,19 @@ function editExpense(id, title, amount, category, notes) {
     document.getElementById("category").value = category;
     document.getElementById("notes").value = notes;
     selectedExpenseId = id;
-    submitButton.innerText = "Update";
+    submitButton.innerHTML = '<span>✏️</span> Update';
 }
 
 function createOptimisticRow(id, data, method) {
     const dateString = new Date().toISOString().split('T')[0];
     const rowHTML = `
-        <td>${data.title}</td>
-        <td>${data.amount}</td>
-        <td>${data.category}</td>
+        <td><strong>${data.title}</strong></td>
+        <td class="amount">${formatIndianCurrency(data.amount)}</td>
+        <td><span class="category-badge">${data.category}</span></td>
         <td>${dateString}</td>
-        <td>${data.notes || ""}</td>
-        <td>
-            <button class="btn btn-sm btn-warning me-1" disabled>...</button>
-            <button class="btn btn-sm btn-danger" disabled>...</button>
+        <td>${data.notes || "—"}</td>
+        <td style="text-align: center;">
+            <span style="color: #aaa; font-size: 0.8rem;">saving...</span>
         </td>
     `;
 
@@ -98,6 +151,7 @@ function createOptimisticRow(id, data, method) {
         rowElement.classList.add('optimistic');
         rowElement.innerHTML = rowHTML;
         expenseTableBody.prepend(rowElement);
+        emptyState.style.display = "none";
     } else if (method === 'PUT') {
         rowElement = document.getElementById(`expense-row-${id}`);
         if (rowElement) {
@@ -114,9 +168,7 @@ expenseForm.addEventListener("submit", function (e) {
 
     submitButton.disabled = true;
     const method = selectedExpenseId ? "PUT" : "POST";
-    submitButton.innerHTML = method === "PUT" ? 
-        '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Updating...' : 
-        '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...';
+    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span>';
 
     const data = {
         title: document.getElementById("title").value,
@@ -143,6 +195,7 @@ expenseForm.addEventListener("submit", function (e) {
         if (res.ok) {
             expenseForm.reset();
             selectedExpenseId = null;
+            submitButton.innerHTML = '<span>+</span> Add';
             fetchExpenses();
         } else {
             alert("Failed to save expense.");
@@ -165,7 +218,7 @@ expenseForm.addEventListener("submit", function (e) {
     })
     .finally(() => {
         submitButton.disabled = false;
-        submitButton.innerHTML = "Add";
+        if (!selectedExpenseId) submitButton.innerHTML = '<span>+</span> Add';
     });
 });
 
@@ -183,6 +236,7 @@ function deleteExpense(id) {
         .then(res => {
             if (res.ok) {
                 if (rowToDelete) rowToDelete.remove();
+                fetchExpenses();
             } else {
                 alert("Failed to delete.");
                 if (rowToDelete) rowToDelete.style.display = originalDisplay;

@@ -1,181 +1,671 @@
-/* Same as expenses-page.css but with income-specific class names */
-/* Global Styles & Body - Premium Gradient Background */
-body {
-    background: linear-gradient(135deg, #f0f4f8 0%, #ffffff 100%);
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    color: #344759;
-    padding-top: 70px;
-    padding-bottom: 70px;
-    transition: background 0.6s ease-in-out;
-    min-height: 100vh;
+/* Import Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* Header Design (Fixed Top Bar) */
+body {
+    background: linear-gradient(145deg, #f0f2f5 0%, #e6e9ef 100%);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    color: #1a2332;
+    padding-top: 72px;
+    padding-bottom: 60px;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Header - Income Theme (Blue) */
 .header {
     position: fixed;
     top: 0;
     width: 100%;
-    height: 60px;
-    background-color: #004d40;
-    color: #ffffff;
-    line-height: 60px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    height: 72px;
+    background: rgba(0, 80, 120, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.12);
     z-index: 1000;
-    padding-left: 20px;
-    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header .back-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.header .back-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateX(-2px);
+}
+
+.header .page-title {
+    font-size: 1.2rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: -0.3px;
+    background: linear-gradient(135deg, #fff 60%, rgba(255, 255, 255, 0.6));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
-/* Container and Form Card Styling */
+/* Container */
 .container {
-    max-width: 900px;
-    margin: auto;
-    margin-top: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px 24px;
 }
 
+/* Stats Bar */
+.stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 16px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.stat-item .stat-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #6b7a8f;
+    font-weight: 600;
+}
+
+.stat-item .stat-value {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a2332;
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+.stat-item .stat-value.positive {
+    color: #00b4d8;
+}
+
+/* Form Card - Income Theme */
 .income-form-card {
-    background: #ffffff;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 5px 20px rgba(46, 61, 73, 0.1);
-    transition: box-shadow 0.3s ease;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 28px 32px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+    margin-bottom: 28px;
+    transition: all 0.3s ease;
 }
 
 .income-form-card:hover {
-    box-shadow: 0 8px 30px rgba(46, 61, 73, 0.15);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
 }
 
-/* Input & Select Field Styling */
+.income-form-card .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.income-form-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.income-form-card .form-group label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 600;
+    color: #6b7a8f;
+}
+
+/* Currency Input Wrapper */
+.currency-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.currency-input-wrapper .currency-symbol {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-weight: 600;
+    color: #6b7a8f;
+    font-size: 0.95rem;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.currency-input-wrapper .form-control {
+    padding-left: 32px;
+}
+
+/* Form Controls */
 .form-control, .form-select {
-    border-radius: 8px;
-    padding: 10px 15px;
-    border: 1px solid #ced4da;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    padding: 10px 14px;
+    border: 2px solid rgba(0, 0, 0, 0.06);
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    background: rgba(255, 255, 255, 0.9);
+    transition: all 0.3s;
+    color: #1a2332;
+    width: 100%;
 }
 
 .form-control:focus, .form-select:focus {
-    border-color: #009688;
-    box-shadow: 0 0 0 0.25rem rgba(0, 150, 136, 0.25);
+    border-color: #00b4d8;
+    box-shadow: 0 0 0 4px rgba(0, 180, 216, 0.12);
+    outline: none;
+    background: #fff;
 }
 
-/* Add/Update Button Styling and Animation */
-.btn-primary {
-    background-color: #009688;
-    border-color: #009688;
-    font-weight: 600;
-    padding: 10px 0;
-    border-radius: 8px;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 10px rgba(0, 150, 136, 0.3);
+.form-control::placeholder {
+    color: #aab3c0;
 }
 
-.btn-primary:hover:not(:disabled) {
-    background-color: #00796b;
-    border-color: #00796b;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 15px rgba(0, 150, 136, 0.5);
-}
-
-.btn-primary:disabled {
-    opacity: 0.8;
+.form-control:disabled, .form-select:disabled {
+    opacity: 0.6;
     cursor: not-allowed;
-    background-color: #00796b !important;
-    border-color: #00796b !important;
-    animation: pulse 1.5s infinite;
 }
 
-@keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(0, 150, 136, 0.4); }
-    70% { box-shadow: 0 0 0 6px rgba(0, 150, 136, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(0, 150, 136, 0); }
-}
-
-/* Table Styling */
-.income-table {
-    margin-top: 30px;
-    border-collapse: separate;
-    border-spacing: 0;
+/* Submit Button - Income Theme */
+.btn-submit {
+    background: linear-gradient(135deg, #00b4d8, #0096c7);
+    color: #fff;
+    border: none;
+    padding: 10px 24px;
     border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 16px rgba(0, 180, 216, 0.3);
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 100px;
+    font-family: 'Inter', sans-serif;
+}
+
+.btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0, 180, 216, 0.4);
+}
+
+.btn-submit:active:not(:disabled) {
+    transform: translateY(0px);
+}
+
+.btn-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Table Card */
+.table-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
     overflow: hidden;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-    background: #ffffff;
 }
 
-.income-table th {
-    background-color: #00796b;
-    color: #ffffff;
+.table-card .table-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.table-card .table-header h4 {
+    font-size: 0.95rem;
     font-weight: 700;
-    text-align: center;
-    padding: 12px;
+    color: #1a2332;
+    margin: 0;
 }
 
-.income-table td {
-    text-align: center;
-    padding: 12px;
+.table-card .table-header .count-badge {
+    background: rgba(0, 180, 216, 0.12);
+    color: #0096c7;
+    padding: 2px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Table Styles */
+.income-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.income-table thead th {
+    background: rgba(0, 80, 120, 0.04);
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #6b7a8f;
+    border-bottom: 2px solid rgba(0, 0, 0, 0.04);
+}
+
+.income-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.03);
     vertical-align: middle;
+    color: #1a2332;
 }
 
-.income-table tbody tr:nth-child(even) {
-    background-color: #f8fcfc;
+.income-table tbody tr:hover {
+    background: rgba(0, 180, 216, 0.03);
 }
 
-.income-table tbody tr.optimistic {
-    background-color: #e0f2f1;
-    opacity: 0.8;
-    transition: opacity 0.5s ease;
+.income-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Amount Column with Indian Currency */
+.income-table .amount {
+    font-weight: 600;
+    color: #1a2332;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+}
+
+.income-table .amount.high {
+    color: #00b4d8;
+}
+
+/* Source Badge */
+.income-table .source-badge {
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    background: rgba(0, 180, 216, 0.1);
+    color: #0096c7;
+}
+
+.income-table .source-badge.salary {
+    background: rgba(59, 130, 246, 0.1);
+    color: #2563eb;
+}
+
+.income-table .source-badge.freelance {
+    background: rgba(139, 92, 246, 0.1);
+    color: #7c3aed;
+}
+
+.income-table .source-badge.bonus {
+    background: rgba(245, 158, 11, 0.1);
+    color: #d97706;
+}
+
+.income-table .source-badge.rent {
+    background: rgba(236, 72, 153, 0.1);
+    color: #db2777;
+}
+
+.income-table .source-badge.investment {
+    background: rgba(16, 185, 129, 0.1);
+    color: #059669;
+}
+
+.income-table .source-badge.other {
+    background: rgba(107, 114, 128, 0.1);
+    color: #6b7280;
 }
 
 /* Action Buttons */
-.btn-warning, .btn-danger {
-    border-radius: 6px;
-    font-weight: 500;
-    transition: transform 0.2s;
-}
-
-.btn-warning:hover, .btn-danger:hover {
-    transform: translateY(-1px);
-}
-
-/* Title Styling */
-.mb-4.text-center {
-    color: #004d40;
-    font-size: 2rem;
-    font-weight: 700;
-}
-
-/* Back Button */
-.btn-secondary {
-    background-color: #607d8b;
-    border-color: #607d8b;
-    font-weight: 600;
+.btn-action {
+    padding: 6px 14px;
     border-radius: 8px;
-    transition: all 0.3s;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
-.btn-secondary:hover {
-    background-color: #455a64;
-    border-color: #455a64;
-    transform: translateY(-1px);
+.btn-action.edit {
+    background: rgba(245, 158, 11, 0.12);
+    color: #d97706;
 }
 
-/* Footer Design (Fixed Bottom Bar) */
+.btn-action.edit:hover {
+    background: rgba(245, 158, 11, 0.2);
+    transform: scale(1.05);
+}
+
+.btn-action.delete {
+    background: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+.btn-action.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+    transform: scale(1.05);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: #8a9aa8;
+}
+
+.empty-state .empty-icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    opacity: 0.5;
+}
+
+.empty-state h5 {
+    font-size: 1.1rem;
+    color: #1a2332;
+    margin-bottom: 4px;
+}
+
+.empty-state p {
+    font-size: 0.85rem;
+}
+
+/* Optimistic Row */
+tr.optimistic {
+    background: rgba(0, 180, 216, 0.06) !important;
+    animation: pulseRow 1.2s ease-in-out infinite;
+}
+
+@keyframes pulseRow {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Footer */
 .footer {
     position: fixed;
     bottom: 0;
     width: 100%;
-    height: 50px;
-    background-color: #004d40;
-    color: #ffffff;
-    line-height: 50px;
-    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
+    height: 56px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     z-index: 1000;
-    text-align: center;
 }
 
-.footer .text-muted {
-    color: #b2dfdb !important;
-    font-size: 0.9rem;
-    display: inline-block;
-    line-height: 1.2;
+.footer-text {
+    color: #8a9aa8;
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 180, 216, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 180, 216, 0.5);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .income-form-card .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+    .income-form-card .form-group:last-child {
+        grid-column: 1 / -1;
+    }
+    .income-form-card .form-group:last-child .btn-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 0 16px;
+        height: 64px;
+    }
+    .header .page-title {
+        font-size: 1rem;
+    }
+    .header .back-btn {
+        font-size: 0.75rem;
+        padding: 6px 14px;
+    }
+    body {
+        padding-top: 64px;
+        padding-bottom: 56px;
+    }
+    .container {
+        padding: 12px 16px;
+    }
+    .income-form-card {
+        padding: 20px;
+        border-radius: 20px;
+    }
+    .income-form-card .form-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .btn-submit {
+        width: 100%;
+        min-width: unset;
+    }
+    .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .income-table {
+        font-size: 0.8rem;
+    }
+    .income-table thead th,
+    .income-table tbody td {
+        padding: 10px 12px;
+    }
+    .btn-action {
+        padding: 4px 10px;
+        font-size: 0.7rem;
+    }
+    .currency-input-wrapper .currency-symbol {
+        left: 12px;
+        font-size: 0.85rem;
+    }
+    .currency-input-wrapper .form-control {
+        padding-left: 28px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-bar {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+    .stat-item {
+        padding: 12px 14px;
+    }
+    .stat-item .stat-value {
+        font-size: 1.1rem;
+    }
+    .income-table thead th {
+        font-size: 0.6rem;
+        padding: 8px 6px;
+    }
+    .income-table tbody td {
+        padding: 8px 6px;
+        font-size: 0.75rem;
+    }
+    .income-table .source-badge {
+        font-size: 0.6rem;
+        padding: 1px 8px;
+    }
+    .btn-action {
+        padding: 3px 8px;
+        font-size: 0.65rem;
+    }
+    .table-card .table-header {
+        padding: 12px 16px;
+    }
+    .table-card .table-header h4 {
+        font-size: 0.85rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(145deg, #1a2332 0%, #0f141e 100%);
+        color: #e8ecf1;
+    }
+    
+    .header {
+        background: rgba(0, 80, 120, 0.95);
+    }
+    
+    .stat-item {
+        background: rgba(26, 35, 50, 0.7);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+    
+    .stat-item .stat-label {
+        color: #8a9aa8;
+    }
+    
+    .stat-item .stat-value {
+        color: #e8ecf1;
+    }
+    
+    .income-form-card {
+        background: rgba(26, 35, 50, 0.7);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+    
+    .income-form-card .form-group label {
+        color: #8a9aa8;
+    }
+    
+    .form-control, .form-select {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.08);
+        color: #e8ecf1;
+    }
+    
+    .form-control:focus, .form-select:focus {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #00b4d8;
+    }
+    
+    .form-control::placeholder {
+        color: #6b7a8f;
+    }
+    
+    .currency-input-wrapper .currency-symbol {
+        color: #8a9aa8;
+    }
+    
+    .table-card {
+        background: rgba(26, 35, 50, 0.7);
+        border-color: rgba(255, 255, 255, 0.06);
+    }
+    
+    .table-card .table-header h4 {
+        color: #e8ecf1;
+    }
+    
+    .income-table thead th {
+        background: rgba(255, 255, 255, 0.04);
+        color: #8a9aa8;
+    }
+    
+    .income-table tbody td {
+        color: #e8ecf1;
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+    
+    .income-table tbody tr:hover {
+        background: rgba(0, 180, 216, 0.06);
+    }
+    
+    .income-table .amount {
+        color: #e8ecf1;
+    }
+    
+    .footer {
+        background: rgba(26, 35, 50, 0.85);
+        border-color: rgba(255, 255, 255, 0.04);
+    }
+    
+    .footer-text {
+        color: #6b7a8f;
+    }
+    
+    .empty-state h5 {
+        color: #e8ecf1;
+    }
 }

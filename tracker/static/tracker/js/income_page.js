@@ -1,4 +1,37 @@
 let selectedIncomeId = null;
+let allIncomes = [];
+
+// Indian Currency Formatter
+function formatIndianCurrency(amount) {
+    return new Intl.NumberFormat('en-IN', {
+        style: 'currency',
+        currency: 'INR',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(amount);
+}
+
+// Alternative manual formatting for better control
+function formatIndianCurrencyManual(amount) {
+    const num = Number(amount);
+    if (isNaN(num)) return '₹0.00';
+    
+    // Convert to string with 2 decimal places
+    let parts = num.toFixed(2).split('.');
+    let integerPart = parts[0];
+    const decimalPart = parts[1];
+    
+    // Format integer part with Indian comma system
+    const lastThree = integerPart.slice(-3);
+    const otherNumbers = integerPart.slice(0, -3);
+    if (otherNumbers !== '') {
+        integerPart = otherNumbers.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + lastThree;
+    } else {
+        integerPart = lastThree;
+    }
+    
+    return `₹${integerPart}.${decimalPart}`;
+}
 
 function getAccessToken() {
     return localStorage.getItem("access_token");
@@ -43,23 +76,44 @@ async function fetchWithAuth(url, options = {}) {
 const incomeTableBody = document.getElementById("income-table-body");
 const incomeForm = document.getElementById("income-form");
 const submitButton = document.getElementById("submitButton");
+const emptyState = document.getElementById("emptyState");
+
+function updateStats(incomes) {
+    allIncomes = incomes;
+    const total = incomes.reduce((sum, i) => sum + parseFloat(i.amount), 0);
+    const count = incomes.length;
+    const avg = count > 0 ? total / count : 0;
+
+    document.getElementById("totalAmount").textContent = formatIndianCurrency(total);
+    document.getElementById("transactionCount").textContent = count;
+    document.getElementById("averageAmount").textContent = formatIndianCurrency(avg);
+    document.getElementById("rowCount").textContent = `${count} entries`;
+}
 
 function fetchIncomes() {
     fetchWithAuth("/api/income/")
         .then(res => res.json())
         .then(data => {
             incomeTableBody.innerHTML = "";
+            updateStats(data);
+
+            if (data.length === 0) {
+                emptyState.style.display = "block";
+                return;
+            }
+            emptyState.style.display = "none";
+
             data.forEach(income => {
                 const row = document.createElement('tr');
                 row.id = `income-row-${income.id}`;
                 row.innerHTML = `
-                    <td>${income.source}</td>
-                    <td>${income.amount}</td>
+                    <td><span class="source-badge">${income.source}</span></td>
+                    <td class="amount">${formatIndianCurrency(income.amount)}</td>
                     <td>${income.date}</td>
-                    <td>${income.notes || ""}</td>
-                    <td>
-                        <button onclick="editIncome(${income.id}, '${income.source.replace(/'/g, "\\'")}', ${income.amount}, '${income.notes ? income.notes.replace(/'/g, "\\'") : ""}')" class="btn btn-sm btn-warning me-1">Edit</button>
-                        <button onclick="deleteIncome(${income.id})" class="btn btn-sm btn-danger">Delete</button>
+                    <td>${income.notes || "—"}</td>
+                    <td style="text-align: center;">
+                        <button onclick="editIncome(${income.id}, '${income.source.replace(/'/g, "\\'")}', ${income.amount}, '${income.notes ? income.notes.replace(/'/g, "\\'") : ""}')" class="btn-action edit">✏️</button>
+                        <button onclick="deleteIncome(${income.id})" class="btn-action delete">🗑️</button>
                     </td>
                 `;
                 incomeTableBody.appendChild(row);
@@ -72,19 +126,18 @@ function editIncome(id, source, amount, notes) {
     document.getElementById("amount").value = amount;
     document.getElementById("notes").value = notes;
     selectedIncomeId = id;
-    submitButton.innerText = "Update";
+    submitButton.innerHTML = '<span>✏️</span> Update';
 }
 
 function createOptimisticRow(id, data, method) {
     const dateString = new Date().toISOString().split('T')[0];
     const rowHTML = `
-        <td>${data.source}</td>
-        <td>${data.amount}</td>
+        <td><span class="source-badge">${data.source}</span></td>
+        <td class="amount">${formatIndianCurrency(data.amount)}</td>
         <td>${dateString}</td>
-        <td>${data.notes || ""}</td>
-        <td>
-            <button class="btn btn-sm btn-warning me-1" disabled>...</button>
-            <button class="btn btn-sm btn-danger" disabled>...</button>
+        <td>${data.notes || "—"}</td>
+        <td style="text-align: center;">
+            <span style="color: #aaa; font-size: 0.8rem;">saving...</span>
         </td>
     `;
 
@@ -95,6 +148,7 @@ function createOptimisticRow(id, data, method) {
         rowElement.classList.add('optimistic');
         rowElement.innerHTML = rowHTML;
         incomeTableBody.prepend(rowElement);
+        emptyState.style.display = "none";
     } else if (method === 'PUT') {
         rowElement = document.getElementById(`income-row-${id}`);
         if (rowElement) {
@@ -116,9 +170,7 @@ incomeForm.addEventListener("submit", function (e) {
 
     submitButton.disabled = true;
     const method = selectedIncomeId ? "PUT" : "POST";
-    submitButton.innerHTML = method === "PUT" ? 
-        '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Updating...' : 
-        '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Adding...';
+    submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status"></span>';
 
     const data = {
         source: document.getElementById("source").value,
@@ -167,7 +219,7 @@ incomeForm.addEventListener("submit", function (e) {
     })
     .finally(() => {
         submitButton.disabled = false;
-        submitButton.innerText = "Add";
+        submitButton.innerHTML = '<span>+</span> Add';
     });
 });
 
@@ -185,6 +237,7 @@ function deleteIncome(id) {
         .then(res => {
             if (res.ok) {
                 if (rowToDelete) rowToDelete.remove();
+                fetchIncomes();
             } else {
                 alert("Failed to delete.");
                 if (rowToDelete) rowToDelete.style.display = originalDisplay;
